@@ -1,0 +1,76 @@
+# MindCaptioning Configuration File
+
+# Data paths
+data:
+  root: "../"
+  fmri_dir: "data/fmri/preprocessed"
+  feature_dir: "data/feature/video"
+  norm_param_dir: "data/feature/norm_param"
+  caption_dir: "data/caption"
+  model_dir: "data/model"
+
+# Subjects
+subjects:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+
+# Data types
+data_types:
+  train: trainPerception
+  test_perception: testPerception
+  test_imagery: testImagery
+
+# Feature models
+models:
+  semantic: deberta-large
+  visual: timesformer
+
+# ROI types
+roi_types:
+  - WB          # Whole brain
+  - WBnoLang    # Whole brain excluding language areas
+  - WBnoVis     # Whole brain excluding visual-better voxels
+  - WBnoSem     # Whole brain excluding semantic-better voxels
+  - Lang        # Language areas only
+
+# Encoding/Decoding parameters
+encoding:
+  n_select_voxels: 500
+  alpha_range_log:
+    low: -3
+    high: 6
+    n_steps: 30
+  cv_folds: 5
+
+decoding:
+  n_select_voxels: 500
+  use_cross_validation: true
+  cv_folds: 5
+
+# Text generation parameters
+text_generation:
+  mlm_model: roberta-large
+  lm_model: deberta-large
+  n_iterations: 100
+  n_repetitions: 5
+  beam_width: 5
+  n_mask_candidates: 5
+  n_mask_per_sentence: 2
+  n_gram_for_mask: 3
+  topk: 5
+  length_penalty_weight: 0.10
+
+# Computation
+computation:
+  device: cuda  # cuda or cpu
+  n_jobs: -1    # Number of parallel jobs (-1 = all cores)
+
+# Output
+output:
+  save_results: true
+  result_dir: "res"
+  log_level: INFO
